@@ -9,27 +9,56 @@ Typical incremental update from a starting value:
 }
 ```
 
-Using a variable to capture the previous value, and a **json-rql** expression (not currently possible):
+Using a variable to capture the previous value, and a **json-rql** expression:
 ```json
 {
   "@delete": { "@id": "counter", "count": "?count" },
   "@insert": { "@id": "counter", "count": { "@plus": ["?count", 1] } }
 }
 ```
+This is not currently possible. The `@plus` is being used in-line but not as an infix, as per e.g. `@gt` in a `@where` or `@delete`. Nevertheless, this use of an operator like this in an `@insert` could be an option.
 
+Alternate `@update` syntax:
+```json
+{
+  "@update": { "@id": "counter", "count": { "@plus": 1 } }
+}
+```
+This uses an inline json-rql operator as an infix (consistent with `@where`) operating on the previous value which is determined by query. Assigning the previous value to an explicit variable (e.g. for an additional `@insert` clause) requires the [additional syntax](https://json-rql.org/#subject): `"count": { "@id": "?count", "@plus": 1 }`.
 
-## update representation
+Every _object_ position in an `@update` must specify a delta or a value which applies to _all_ previous values for the subject and predicate, e.g.
+
+- `1`: deletes all values and inserts `1`
+- `[1, 2]`: deletes `?` and inserts both 1 and 2
+- `{ "@plus": 1 }`: deletes all values and inserts them back incremented
+- _If the property is `@list`_ `{ "1": "Milk" }`: replaces the value (or slot) at index 1 (or 0)
+
+<!-- TODO: How to extend for custom types? -->
+
+## update representation in delta
 Necessary for CRDT literals, can use for numbers
 
 ⚠️ old value (maybe hash?) + delta (value literal carries type)
 
-`[{@id:"_b:1",tid:"<tid>",s:"<domain iri>",p:"<domain iri>",o:<literal>,d:<literal>}]`
+```json
+{
+  "@update": [{
+    "@id": "_b:1",
+    "tid": ["<tid>"],
+    "s": "<domain iri>",
+    "p": "<domain iri>",
+    "o": "<literal>",
+    "d": "<some encoded delta>"
+  }]
+}
+```
 
 ## consecutive local updates → aggregate delta
-if using time for tid
+If:
+- using time for tid
+- only one triple object has changed, and
+- only our ticks have changed
 
-if only one triple object has changed, and only our ticks have changed
+Then can store aggregate update (tick range is inferable)
 
-can store aggregate update (tick range is inferred)
-
-intermediate tids can be computed and assumed deleted
+Intermediate tids can be computed and assumed deleted
