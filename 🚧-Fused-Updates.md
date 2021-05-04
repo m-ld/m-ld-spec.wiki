@@ -24,13 +24,14 @@ Note, drop `'@type': 'rdf:Statement'` from reifications.
   gwc: 2
 }]
 ```
-==>
+⇒
 ```typescript
-// Version 2 encoding with 'fuse' flag for reified inserts
+// Version 2 encoding with 'fused' flag for reified inserts
 [{
   delta: {
     delete: [
-      // If revving-up from 1, must delete *all* triples marked 1+
+      // If revving-up from 1, must delete *all* triples inserted by 1+
+      // Such inserts will be found in *my* journal
       // No { '@id': '_:b1', s: 'fred', p: 'name', o: 'F', tid: '04E1' }
     ],
     insert: [ // Reified for TIDs => version 2 encoding
@@ -39,7 +40,8 @@ Note, drop `'@type': 'rdf:Statement'` from reifications.
       // No { '@id': '_:b2', s: 'fred', p: 'name', o: 'F', tid: '04E1' }
     ],
   },
-  // prev entry time required
+  // Covered entry times will be sequential because causally contiguous
+  from: 1,
   time: [2],
   gwc: 2
 }]
