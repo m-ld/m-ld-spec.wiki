@@ -59,6 +59,4 @@ If:
 - only one triple object has changed, and
 - only our ticks have changed
 
-Then can store aggregate update (tick range is inferable)
-
-Intermediate tids can be computed and assumed deleted
+See [🚧-Fused-Updates](./🚧-Fused-Updates.md)
