@@ -61,7 +61,6 @@ not receiving.
 
 In order to cut, we have to maintain a mapping `process-id -> last-visible-op`.
 - last-visible-op is fusion of latest from that process.
-- Only inserts are needed.
 - The mapping is for CRDT integrity, cannot be truncated with the journal.
 - The mapping must be included with a snapshot.
 
@@ -100,31 +99,33 @@ received. Options:
   -ve: complicates journal truncation, multiple-operation cuts.
 
 ### Fusion-Cut Operator
-A cut B (B cut-by A)
+_A_ cut _B_ (_B_ cut-by _A_)
 - Fusions are for same process ID
 - Not commutative
-- Result is a substitute for B
-- Result R has `R.from == A.time.ticks + 1`
+- Result is a substitute for _B_
+- Result _R_ has `R.from == A.time.ticks + 1`
 
 Example:\
 Defused: `[0:{ insert p }, 1:{ delete 0:p insert q }, 2:{ delete 1:q insert r }]`\
-A: `0-1:{ insert 1:q }`\
-B: `1-2:{ delete 0:p insert 2:r }`
+_A_: `0-1:{ insert 1:q }`\
+_B_: `1-2:{ delete 0:p insert 2:r }`
 
 Algorithm:
-1. i := tids(A) ∩ tids(B), a := tids(A) ∖ i
-1. Remove any deletes from B where tid in a, unless inserted in A (must be
+1. _i_ := tids(_A_) ∩ tids(_B_), _a_ := tids(_A_) ∖ _i_
+1. Remove `A.deletes` from `B.deletes`
+1. Remove deletes from _B_ where tid in _a_, unless inserted in _A_ (must be
    already deleted)
-1. Add deletes for any inserts from A where tid in i, unless still inserted in B
-1. Remove all inserts from B where tid in i
+1. Add deletes for any inserts from _A_ where tid in _i_, unless still inserted
+   in _B_
+1. Remove inserts from _B_ where tid in _i_
 
-R: `2:{ delete 1:q insert r }` – same as 2
+_R_: `2:{ delete 1:q insert r }` – same as 2
 
 Longer example:\
 Defused: `[0:{ insert p }, 1:{ delete 0:p insert q }, 2:{ delete 1:q insert r }, 3:{ delete 2:r insert s }]`\
-A: `0-2:{ insert 2:r }`\
-B: `1-3:{ delete 0:p insert 3:s }`\
-R: `3:{ delete 2:r insert s }`
+_A_: `0-2:{ insert 2:r }`\
+_B_: `1-3:{ delete 0:p insert 3:s }`\
+_R_: `3:{ delete 2:r insert s }`
 
 ## Appendix: Asides
 Rewind on providing new clock does work if no messages have been published since
