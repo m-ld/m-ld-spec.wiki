@@ -39,8 +39,9 @@ Note, drop `'@type': 'rdf:Statement'` from reifications.
 
 ## Rev-Ups
 Need to answer a rev-up from an intermediate tick.
-- If revving-up from within a hypothetical fusion, could get an intersecting but
-  not subset fusion (due to a third-party message).
+- Answer must be the spanning fusion, because intermediates are not available.
+- If revving-up from within a hypothetical fusion, the answer could be an
+  intersecting but not subset fusion (due to a third-party message).
 
 ⇒ Require fusion-cut operator to remove redundant parts of an incoming rev-up.
 
@@ -66,22 +67,24 @@ In order to cut, we have to maintain a mapping `process-id -> last-visible-op`.
 
 ### Implementing mapping
 `process-id` doesn't exist because processes fork. A zeroed-out time doesn't
-identify a process because a fusion can span a fork, e.g. `[0]` fuses with both
+identify a process because a fusion can span a fork, e.g. `[]` fuses with both
 `[0,[1]]` and `[[1],0]` (although in practice a new clone does not have the prev
 op to fuse with).
 
-Note: when forking, the clock is re-wound to last visible tick. But, a fusion
-tick is always external. So cannot have `[0]`, `[1]`, `[[2],0]`. Must have\
-`[0]`, (`[[0],0]`), `[[1],0]`, `[[2],0]` or\
-`[0]`, `[1]`, (`[1,[0],0]`), `[1,[1],0]`.
+Note: when forking, the clock is re-wound to last external tick. But, a fusion
+tick is always external. So cannot have `[]`, `[1]`, (`[[1],0]`), `[[2],0]` in a
+fusion. Must have
+- `[]`, (`[[],0]`), `[[1],0]`, `[[2],0]` or
+- `[]`, `[1]`, (`[1,[],0]`), `[1,[1],0]`.
 
 So, index by TID (time hash).
 
-Hashing (and equality) rules, accounting for forks:\
-`hash([0]) == hash([[0],0]) == hash([0,[0]])`\
-`hash([1]) == hash([1,[0],0]) == hash([1,0,[0]])`
+Hashing (and equality) rules, accounting for forks:
+- `hash([]) == hash([[],0]) == hash([0,[]])`
+- `hash([1]) == hash([1,[],0]) == hash([1,0,[]])`
 
-(Future-proofing should also allow for clock merges.)
+- This means hashes are not useful for internal ticks (document)
+- Future-proofing should also allow for clock merges
 
 Then, for a fusable message, previous clock always has the same hash as
 `message.time.ticked(message.prev)`, because nothing can have changed. Not true
@@ -106,14 +109,14 @@ A cut B (B cut-by A)
 Example:\
 Defused: `[0:{ insert p }, 1:{ delete 0:p insert q }, 2:{ delete 1:q insert r }]`\
 A: `0-1:{ insert 1:q }`\
-B: `1-2:{ delete 0:p insert 2:r }`\
+B: `1-2:{ delete 0:p insert 2:r }`
 
 Algorithm:
-1. i := tids(A) ∩ tids(B), a := tids(A) ∖
+1. i := tids(A) ∩ tids(B), a := tids(A) ∖ i
 1. Remove any deletes from B where tid in a, unless inserted in A (must be
    already deleted)
 1. Add deletes for any inserts from A where tid in i, unless still inserted in B
-1. Defuse if possible
+1. Remove all inserts from B where tid in i
 
 R: `2:{ delete 1:q insert r }` – same as 2
 
@@ -121,7 +124,7 @@ Longer example:\
 Defused: `[0:{ insert p }, 1:{ delete 0:p insert q }, 2:{ delete 1:q insert r }, 3:{ delete 2:r insert s }]`\
 A: `0-2:{ insert 2:r }`\
 B: `1-3:{ delete 0:p insert 3:s }`\
-R: `3:{ delete 2:r insert s }`\
+R: `3:{ delete 2:r insert s }`
 
 ## Appendix: Asides
 Rewind on providing new clock does work if no messages have been published since
@@ -129,9 +132,9 @@ the last fork:
 ```
 public:   [5]
 internal: [6]
-fork:     [5,[1],0] & [5,0,[0]]
+fork:     [5,[1],0] & [5,0,[]]
 internal: [5,[2],0]
-fork:     [5,[[2],0],0] & [5,[0,[0]],0]
+fork:     [5,[[2],0],0] & [5,[0,[]],0]
 ```
 
 <!-- TODO need to check that prev message handling works when the message source's clock has just forked, with a rewind -->
