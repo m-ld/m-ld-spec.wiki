@@ -6,6 +6,15 @@ Fused updates ('fusions') for journaling.
 
 Note, drop `'@type': 'rdf:Statement'` from reifications.
 
+PROBLEM: Fusion algorithm is expensive.
+- For single editor, a fully-fused journal tail and latest op both have _all 
+  data_.
+- Push fusions to background? Garbage compactor walks the journal, fusing
+  according to a strategy. Same as garbage collector?
+- 'Latest operations' must be available for rev-up (and so, included in
+  snapshot), but don't actually need to be fused (although fusion on 
+  snapshot generation may be no more costly than sending un-fused).
+
 ## Form
 ```typescript
 // Same as version 1 encoding
@@ -70,9 +79,8 @@ identify a process because a fusion can span a fork, e.g. `[]` fuses with both
 `[0,[1]]` and `[[1],0]` (although in practice a new clone does not have the prev
 op to fuse with).
 
-Note: when forking, the clock is re-wound to last external tick. But, a fusion
-tick is always external. So cannot have `[]`, `[1]`, (`[[1],0]`), `[[2],0]` in a
-fusion. Must have
+Note: when forking, the clock is re-wound to last external tick. So, no-one can
+ever see e.g. `[]`, `[1]`, (`[[1],0]`), `[[2],0]` externally. Must have
 - `[]`, (`[[],0]`), `[[1],0]`, `[[2],0]` or
 - `[]`, `[1]`, (`[1,[],0]`), `[1,[1],0]`.
 
@@ -87,16 +95,32 @@ Hashing (and equality) rules, accounting for forks:
 
 Then, for a fusable message, previous clock always has the same hash as
 `message.time.ticked(message.prev)`, because nothing can have changed. Not true
-if not fusable. So, must garbage-collect non-fusable mappings. Loop through all
-and delete anything for which `op.time.ticks < journal.time.ticks(op.time)`.
+if not fusable. So, must garbage-collect non-fusable mappings.
 
 `last-visible-op` is redundant with the journal, but process-specific fusions may
 not correspond to local journal progression if third-party messages have been
 received. Options:
 - Fused operation. +ve: easy, fast to cut. -ve: data redundant with journal,
   could be big.
-- Array of local ticks, indexing into the journal. +ve: minimal for storage.
-  -ve: complicates journal truncation, multiple-operation cuts.
+- Indexing into journal entries. +ve: minimal for storage. -ve: complicates
+  journal truncation, multiple-operation cuts.
+
+Structure:
+1. local tick → entry with tid, not op
+1. tid → op
+1. journal has set of latest tids for processes
+
+Get all latest := walk backward in single tick increments from every "latest" in
+journal.
+
+PROBLEM: Can't reliably remove stale previous tid from journal.latest because
+don't know tid of non-contiguous prior op.
+- ~Include previous tid as well as previous tick? +28 bytes on entries &
+  messages.~
+- ~Garbage collect: For "latest" `tid`, remove if `op(tid).time.ticks <
+  gwc.getTicks(op(tid).time)`. On snapshot & journal optimisation.~
+- Map every node in gwc to a 'latest' tid. "TreeClockMap". Genesis has no value.
+  On fork, both sides get the same value. Value is set on `update` with an ID.
 
 ### Fusion-Cut Operator
 _A_ cut _B_ (_B_ cut-by _A_)
