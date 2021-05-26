@@ -1,22 +1,36 @@
 ## Requirements
 
+Candidate ideas – to be validated against use-cases.
+
 ### Garbage Collection & Compaction
 
 - Drop history e.g. for clones with limited storage capacity.
-- Fuse contiguous entries according to some strategy (see §Undo).
-- Garbage-collect redundant "latest" entries from snapshot (should be 
-  automatic).
+- Compress (fuse) contiguous entries according to some strategy (see §Undo &
+  §Version Control).
+- Garbage-collect redundant "latest" entries from snapshot (should be automatic)
+  .
 
 ### Traceability & Auditing
 
 - Timestamped entries
 - Signed entries (Assure project)
-- Re-signed entries (e.g. fusions)
-- State hashes (e.g. e-Invoicing)
+- Re-signed entries (e.g. after compression)
+- Convergent state hashes that can be signed (e.g. e-Invoicing, see §Version 
+  Control)
 
 ### Undo
 
-- Apply entry in reverse
+- Apply entries in reverse
 - Track entry positions (ticks)
-- Identify local versus remote
+- Identify local versus remote entries (local can be undone)
 - Maybe identify user (undo from another device!)
+- Journal compression only between undo points (could get progressively more
+  aggressive as entries get older, to save storage)
+
+### Version Control
+
+- Rewind to historical state (not Undo)
+- Mark interesting states (versions/**tags**)
+- Proactive tagging based on application semantics, e.g. to prevent compression
+  of history across a potential tag (see §Undo)
+- Branching/rebasing
