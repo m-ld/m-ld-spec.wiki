@@ -4,19 +4,25 @@ Candidate ideas – to be validated against use-cases.
 
 ### Garbage Collection & Compaction
 
+The API should support application-specific storage management of the journal,
+either by direct calls or by deploying a pre-packaged "clerk"
+implementation.
+
 - Drop history e.g. for clones with limited storage capacity.
-- Compress (fuse) contiguous entries according to some strategy (see §Undo &
-  §Version Control).
-- Garbage-collect redundant "latest" entries from snapshot (should be automatic)
-  .
+  - Measure journal storage consumption
+- Compress (fuse) contiguous entries according to some strategy
+  - see §Undo & §Version Control
+- Garbage-collect redundant "latest" entries from snapshot
+  - should be automatic
 
 ### Traceability & Auditing
 
 - Timestamped entries
 - Signed entries (Assure project)
 - Re-signed entries (e.g. after compression)
-- Convergent state hashes that can be signed (e.g. e-Invoicing, see §Version 
-  Control)
+- Convergent state hashes that can be signed
+  - e.g. e-Invoicing
+  - see §Version Control
 
 ### Undo
 
@@ -24,13 +30,14 @@ Candidate ideas – to be validated against use-cases.
 - Track entry positions (ticks)
 - Identify local versus remote entries (local can be undone)
 - Maybe identify user (undo from another device!)
-- Journal compression only between undo points (could get progressively more
-  aggressive as entries get older, to save storage)
+- Journal compression only between undo points
+  - could get progressively more aggressive as entries get older, to save
+    storage
 
 ### Version Control
 
 - Rewind to historical state (not Undo)
 - Mark interesting states (versions/**tags**)
-- Proactive tagging based on application semantics, e.g. to prevent compression
-  of history across a potential tag (see §Undo)
+- Proactive tagging based on application semantics
+  - e.g. to prevent compression of history across a potential tag (see §Undo)
 - Branching/rebasing
