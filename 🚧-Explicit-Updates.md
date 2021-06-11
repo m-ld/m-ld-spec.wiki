@@ -59,4 +59,4 @@ If:
 - only one triple object has changed, and
 - only our ticks have changed
 
-See [🚧-Fused-Updates](./🚧-Fused-Updates.md)
+See [🚧-Fused-Updates](https://github.com/m-ld/m-ld-spec/wiki/🚧-Fused-Updates.md)
