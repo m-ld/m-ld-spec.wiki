@@ -59,4 +59,4 @@ If:
 - only one triple object has changed, and
 - only our ticks have changed
 
-See [Fused-Updates](wiki/Design/Fused-Updates.md)
+See [[Fused-Updates]]
