@@ -37,6 +37,7 @@ implementation.
 ### Version Control
 
 - Rewind to historical state (not Undo)
+  - Allows e.g. tentative rev-up to latest, but fork if it's a mess (see also [#55](https://github.com/m-ld/m-ld-spec/issues/55))
 - Mark interesting states (versions/**tags**)
 - Proactive tagging based on application semantics
   - e.g. to prevent compression of history across a potential tag (see §Undo)
