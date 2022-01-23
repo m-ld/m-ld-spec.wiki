@@ -17,6 +17,8 @@ implementation.
 
 ### Traceability & Auditing
 
+See [Security Project: Traceability](https://github.com/m-ld/m-ld-security-spec/blob/main/design/traceability.md)
+
 - Timestamped entries
 - Signed entries (Assure project)
 - Re-signed entries (e.g. after compression)
