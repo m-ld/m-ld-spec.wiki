@@ -1,0 +1,42 @@
+@startuml
+'https://plantuml.com/component-diagram
+skinparam componentStyle rectangle
+
+node Browser {
+  component page {
+    component "m-ld clone" as jsClone #lightyellow
+    interface "m-ld API" as mldAPI #lightyellow
+    jsClone - mldAPI
+    component "Form Controller" as form
+    form <--> mldAPI : JS
+  }
+}
+
+node {
+  component "Web Server\ne.g. Apache" {
+    [PHP]
+  }
+  component "m-ld 'service' (NodeJS)" {
+    component "m-ld clone" as srvClone #lightyellow
+    interface "m-ld API" as mldAPI2 #lightyellow
+    srvClone - mldAPI2
+    database volume #lightyellow
+  }
+}
+
+cloud {
+  component "m-ld remotes service" as remotes #lightyellow
+}
+
+database MySql {
+  [TASK_TABLE]
+}
+
+form <--> PHP
+PHP <--> mldAPI2 : JSON/HTTP/ws
+PHP <-> TASK_TABLE
+jsClone <--> remotes : pubsub
+srvClone <--> volume : persist
+srvClone <--> remotes : pubsub
+
+@enduml
