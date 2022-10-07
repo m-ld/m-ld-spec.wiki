@@ -1,1 +1,1 @@
-[[/Engines/img/php.component.svg|componennts]]
+[[/Engines/img/php.component.svg|components]]
