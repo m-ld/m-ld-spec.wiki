@@ -1,1 +1,1 @@
-![components](./img/php.component.svg)
+[[/Engines/img/php.component.svg|componennts]]
