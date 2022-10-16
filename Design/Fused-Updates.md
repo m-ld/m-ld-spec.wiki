@@ -1,3 +1,5 @@
+# ⚠️ implemented in m-ld-js [v0.7](https://github.com/m-ld/m-ld-js/blob/edge/CHANGELOG.md#v07)
+
 Fused updates ('fusions') for journaling.
 
 - IFF causal history of updates do not change. 
