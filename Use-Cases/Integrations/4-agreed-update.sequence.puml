@@ -1,0 +1,34 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+!pragma teoz true
+hide footbox
+
+box App1
+participant "Service" as app1
+participant "Clone" as clone1
+end box
+participant "Pub-Sub" as pubsub
+box App2
+participant "Clone" as clone2
+participant "Service" as app2
+end box
+
+-> app1 ++ : client\nupdate 1
+note over app1
+significant change does
+not allow concurrency
+end note
+app1 <-> app2 ++: <<coordination>>
+
+app2 x<- : client\nupdate 2
+
+& app1 -> clone1 ++ : transact 1
+clone1 -> pubsub : publish 1
+& clone1 --> app1 -- : m-ld Update 1
+deactivate app1
+
+pubsub -> clone2 ++ : deliver 1
+clone2 --> app2 -- : m-ld Update 1
+deactivate app2
+
+@enduml

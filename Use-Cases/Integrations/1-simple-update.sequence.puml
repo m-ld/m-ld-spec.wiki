@@ -1,0 +1,31 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+!pragma teoz true
+hide footbox
+
+box App1
+participant "Service" as app1
+participant "Database" as db1
+participant "Clone\n(in Gateway)" as clone1
+end box
+participant "Pub-Sub" as pubsub
+box App2
+participant "Clone\n(in Gateway)" as clone2
+participant "Database" as db2
+participant "Service" as app2
+end box
+
+-> app1 ++ : client\nupdate
+app1 -> clone1 ++ : transact <<http>>
+clone1 --> app1 -- : m-ld Update
+& clone1 -> pubsub ++ : publish
+app1 <-> db1 -- : transact <<SQL>>
+
+pubsub -> clone2 ++-- : deliver
+clone2 -> app2 --++ : m-ld Update <<http>>
+opt
+app2 <-> clone2 : read current state <<http>>
+end
+app2 <-> db2 -- : transact <<SQL>>
+
+@enduml

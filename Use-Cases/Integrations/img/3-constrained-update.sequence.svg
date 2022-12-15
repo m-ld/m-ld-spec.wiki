@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="521px" preserveAspectRatio="none" style="width:609px;height:521px;background:#FFFFFF;" version="1.1" viewBox="0 0 609 521" width="609px" zoomAndPan="magnify"><defs/><g><rect fill="#DDDDDD" height="509.0781" style="stroke:#181818;stroke-width:0.5;" width="204" x="49" y="6"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="37" x="132.5" y="18.5684">App1</text><rect fill="#DDDDDD" height="509.0781" style="stroke:#181818;stroke-width:0.5;" width="187" x="372" y="6"/><text fill="#000000" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="37" x="447" y="18.5684">App2</text><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="84" x2="84" y1="56.7988" y2="509.0781"/><rect fill="#FFFFFF" height="145.5527" style="stroke:#181818;stroke-width:1.0;" width="10" x="79" y="101.4199"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="222" x2="222" y1="56.7988" y2="509.0781"/><rect fill="#FFFFFF" height="71.6211" style="stroke:#181818;stroke-width:1.0;" width="10" x="217" y="175.3516"/><rect fill="#FFFFFF" height="95.2422" style="stroke:#181818;stroke-width:1.0;" width="10" x="217" y="321.9043"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="310" x2="310" y1="56.7988" y2="509.0781"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="403" x2="403" y1="56.7988" y2="509.0781"/><rect fill="#FFFFFF" height="71.6211" style="stroke:#181818;stroke-width:1.0;" width="10" x="398" y="204.6621"/><rect fill="#FFFFFF" height="29.3105" style="stroke:#181818;stroke-width:1.0;" width="10" x="398" y="292.5938"/><rect fill="#FFFFFF" height="44.6211" style="stroke:#181818;stroke-width:1.0;" width="10" x="398" y="446.457"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="524" x2="524" y1="56.7988" y2="509.0781"/><rect fill="#FFFFFF" height="130.2422" style="stroke:#181818;stroke-width:1.0;" width="10" x="519" y="146.041"/><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="62" x="53" y="25.3105"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="48" x="60" y="45.8457">Service</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="54" x="195" y="25.3105"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="40" x="202" y="45.8457">Clone</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="74" x="273" y="25.3105"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="60" x="280" y="45.8457">Pub-Sub</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="54" x="376" y="25.3105"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="40" x="383" y="45.8457">Clone</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="62" x="493" y="25.3105"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="48" x="500" y="45.8457">Service</text><polygon fill="#181818" points="67,97.4199,77,101.4199,67,105.4199,71,101.4199" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="5" x2="73" y1="101.4199" y2="101.4199"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35" x="12" y="81.3672">client</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="55" x="12" y="96.6777">update 1</text><polygon fill="#181818" points="540,142.041,530,146.041,540,150.041,536,146.041" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="534" x2="602" y1="146.041" y2="146.041"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="35" x="546" y="125.9883">client</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="55" x="546" y="141.2988">update 2</text><polygon fill="#181818" points="205,171.3516,215,175.3516,205,179.3516,209,175.3516" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="89" x2="211" y1="175.3516" y2="175.3516"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="63" x="96" y="170.6094">transact 1</text><polygon fill="#181818" points="419,200.6621,409,204.6621,419,208.6621,415,204.6621" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="413" x2="518" y1="204.6621" y2="204.6621"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="63" x="425" y="199.9199">transact 2</text><polygon fill="#181818" points="298,229.9727,308,233.9727,298,237.9727,302,233.9727" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="227" x2="304" y1="233.9727" y2="233.9727"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="59" x="234" y="229.2305">publish 1</text><polygon fill="#181818" points="100,229.9727,90,233.9727,100,237.9727,96,233.9727" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="94" x2="216" y1="233.9727" y2="233.9727"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="92" x="106" y="229.2305">m-ld Update 1</text><polygon fill="#181818" points="321,259.2832,311,263.2832,321,267.2832,317,263.2832" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="315" x2="397" y1="263.2832" y2="263.2832"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="59" x="327" y="258.541">publish 2</text><polygon fill="#181818" points="507,259.2832,517,263.2832,507,267.2832,511,263.2832" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="408" x2="513" y1="263.2832" y2="263.2832"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="92" x="415" y="258.541">m-ld Update 2</text><polygon fill="#181818" points="386,288.5938,396,292.5938,386,296.5938,390,292.5938" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="310" x2="392" y1="292.5938" y2="292.5938"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="54" x="317" y="287.8516">deliver 1</text><polygon fill="#181818" points="238,317.9043,228,321.9043,238,325.9043,234,321.9043" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="232" x2="309" y1="321.9043" y2="321.9043"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="54" x="244" y="317.1621">deliver 2</text><polygon fill="#181818" points="512,317.9043,522,321.9043,512,325.9043,516,321.9043" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="408" x2="518" y1="321.9043" y2="321.9043"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="56" x="415" y="317.1621">Update 1</text><path d="M169.5,334.9043 L169.5,374.9043 L274.5,374.9043 L274.5,344.9043 L264.5,334.9043 L169.5,334.9043 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M264.5,334.9043 L264.5,344.9043 L274.5,344.9043 L264.5,334.9043 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="84" x="175.5" y="352.4727">state violates</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="68" x="175.5" y="367.7832">constraint!</text><polygon fill="#181818" points="298,413.1465,308,417.1465,298,421.1465,302,417.1465" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="227" x2="304" y1="417.1465" y2="417.1465"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="64" x="234" y="412.4043">resolution</text><polygon fill="#181818" points="95,413.1465,85,417.1465,95,421.1465,91,417.1465" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="89" x2="216" y1="417.1465" y2="417.1465"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="109" x="101" y="397.0938">combined update</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="77" x="101" y="412.4043">&amp; resolution</text><polygon fill="#181818" points="386,442.457,396,446.457,386,450.457,390,446.457" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="310" x2="392" y1="446.457" y2="446.457"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="64" x="317" y="441.7148">resolution</text><polygon fill="#181818" points="512,487.0781,522,491.0781,512,495.0781,516,491.0781" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="408" x2="518" y1="491.0781" y2="491.0781"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="64" x="415" y="471.0254">resolution</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="44" x="415" y="486.3359">Update</text><!--MD5=[f603d199728c6c2de8078f2856ddb24e]
+@startuml
+'https://plantuml.com/sequence-diagram
+!pragma teoz true
+hide footbox
+
+box App1
+participant "Service" as app1
+participant "Clone" as clone1
+end box
+participant "Pub-Sub" as pubsub
+box App2
+participant "Clone" as clone2
+participant "Service" as app2
+end box
+
+-> app1 ++ : client\nupdate 1
+app2 <- ++ : client\nupdate 2
+app1 -> clone1 ++ : transact 1
+app2 -> clone2 ++ : transact 2
+clone1 -> pubsub : publish 1
+& clone1 - -> app1 - - : m-ld Update 1
+deactivate app1
+clone2 -> pubsub : publish 2
+& clone2 - -> app2 - - : m-ld Update 2
+deactivate app2
+
+pubsub -> clone2 ++ : deliver 1
+pubsub -> clone1 ++ : deliver 2
+& clone2 -> app2 - - : Update 1
+
+note over clone1
+state violates
+constraint!
+end note
+
+clone1 -> pubsub: resolution
+& clone1 -> app1 - - : combined update\n& resolution
+
+pubsub -> clone2 ++ : resolution
+clone2 -> app2 - - : resolution\nUpdate
+deactivate clone2
+
+@enduml
+
+@startuml
+!pragma teoz true
+hide footbox
+
+box App1
+participant "Service" as app1
+participant "Clone" as clone1
+end box
+participant "Pub-Sub" as pubsub
+box App2
+participant "Clone" as clone2
+participant "Service" as app2
+end box
+
+-> app1 ++ : client\nupdate 1
+app2 <- ++ : client\nupdate 2
+app1 -> clone1 ++ : transact 1
+app2 -> clone2 ++ : transact 2
+clone1 -> pubsub : publish 1
+& clone1 - -> app1 - - : m-ld Update 1
+deactivate app1
+clone2 -> pubsub : publish 2
+& clone2 - -> app2 - - : m-ld Update 2
+deactivate app2
+
+pubsub -> clone2 ++ : deliver 1
+pubsub -> clone1 ++ : deliver 2
+& clone2 -> app2 - - : Update 1
+
+note over clone1
+state violates
+constraint!
+end note
+
+clone1 -> pubsub: resolution
+& clone1 -> app1 - - : combined update\n& resolution
+
+pubsub -> clone2 ++ : resolution
+clone2 -> app2 - - : resolution\nUpdate
+deactivate clone2
+
+@enduml
+
+PlantUML version 1.2022.8(Sun Sep 25 10:00:33 BST 2022)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: GB
+--></g></svg>

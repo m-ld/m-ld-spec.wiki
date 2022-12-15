@@ -16,10 +16,10 @@ node {
   component "Web Server\ne.g. Apache" {
     [PHP]
   }
-  component "m-ld 'service' (NodeJS)" {
-    component "m-ld clone" as srvClone #lightyellow
-    interface "m-ld API" as mldAPI2 #lightyellow
-    srvClone - mldAPI2
+  component "m-ld Gateway\n(NodeJS)" as gw {
+    component "m-ld clone" as gwClone #lightyellow
+    interface "m-ld API" as gwCloneAPI #lightyellow
+    gwClone - gwCloneAPI
     database volume #lightyellow
   }
 }
@@ -33,10 +33,10 @@ database MySql {
 }
 
 form <--> PHP
-PHP <--> mldAPI2 : JSON/HTTP/ws
+PHP <--> gwCloneAPI : JSON/HTTP/ws
 PHP <-> TASK_TABLE
 jsClone <--> remotes : pubsub
-srvClone <--> volume : persist
-srvClone <--> remotes : pubsub
+gwClone <--> volume : persist
+gwClone <--> remotes : pubsub
 
 @enduml

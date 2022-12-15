@@ -1,0 +1,37 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+!pragma teoz true
+hide footbox
+
+box App1
+participant "Service" as app1
+participant "Clone" as clone1
+end box
+participant "Pub-Sub" as pubsub
+box App2
+participant "Clone" as clone2
+participant "Service" as app2
+end box
+
+-> app1 ++ : client\n"edit mode"
+app1 -> clone1 ++ : transact lock
+clone1 -> pubsub : publish lock
+& clone1 --> app1 -- : Update (lock)
+deactivate app1
+
+pubsub -> clone2 ++ : deliver lock
+clone2 -> app2 -- : Update lock
+
+-> app1 ++ : client update
+& app2 x<- : client\n"edit mode"
+app1 <-> clone1 ++ : check lock
+note left: fail if no lock
+app1 -> clone1 : transact update\n& remove lock
+clone1 -> pubsub : publish 1
+& clone1 --> app1 -- : m-ld Update 1
+deactivate app1
+
+pubsub -> clone2 ++ : deliver 1
+clone2 -> app2 -- : m-ld Update 1
+
+@enduml
