@@ -56,11 +56,13 @@ INSTEAD – explicit update syntax:
 }
 ```
 
-In the absence of a constraint none of these represent a merge – by default, the prior values are known and must match at other clones, else a new value results, as normal. If a previous update has incurred a 'conflict' (a value array), then _all_ values are operated on.
+In the absence of a constraint or an indirected data type (see below) none of these represent a merge – by default, the prior values are known and must match at other clones, else a new value results, as normal. If a previous update has incurred a 'conflict' (a value array), then _all_ values are operated on.
 
 The update notified to the app is therefore the usual concrete `@delete` and `@insert` (as above).
 
-## custom data types
+## indirected datatypes
+
+Are plugins for a new extension point that allows data to be stored separately to the SU-Set and graph, while appearing to have its full content in the app API.
 
 Requirements for counter
 - app sees an integer
@@ -82,39 +84,53 @@ Requirements for text
 - not in the SU-Set: that would lead to a TID/triple mismatch
 - not purely entailed in the graph: an entailment must be derivable from _current_ state
 
-A custom datatype is an RDF literal datatype, which may have several representations:
-1. `lex`, a lexical value, which is in the SU-Set and is visible to graph queries. If the data is mutable, this is a stable identifier of the mutable state. Equality tests in a query will generally only work for immutable data; other json-rql built-in operators don't work for custom data unless some comparable value is separately entailed.
-2. `data`, which is the live state corresponding to the `lex`, and _appears_ to be in the graph when retrieved and updated.
+An indirected datatype is an RDF literal datatype, which may have several representations:
+1. `id`, which is the indirected lexical value in the SU-Set and is visible to graph queries. If the data is mutable, this is a stable identifier of the mutable state. Equality tests in a query will generally only work for immutable data; other json-rql built-in operators don't work for indirected data unless some comparable value is separately entailed.
+2. `data`, which is the live state corresponding to the `id`, and _appears_ to be in the graph when retrieved and updated.
 3. Optionally `value`, an interface to substitute, which must be derivable from the `data`.
 4. A stored serialised representation, which must be available if `lex !== data`.
 
 Binary:
-- `lex` is a hash of the binary (json-rql equality tests work)
+- `id` is a hash of the binary (json-rql equality tests work)
 - `data` is the binary
 
 Counter:
-- `lex` is a UUID (see below; json-rql operators don't work)
+- `id` is a UUID (see below; json-rql operators don't work)
 - `data` is the integer value
 
 Text:
-- `lex` is a UUID (see below; json-rql operators don't work)
+- `id` is a UUID (see below; json-rql operators don't work)
 - `data` is the TSeq
 - `value` is the string
 
 Additionally, occurrences may be entailed to a different datatype using constraints, usually a [built-in](https://www.w3.org/TR/rdf11-concepts/#xsd-datatypes), for improved querying.
 
-## shared data types
+Declaration: the indirected datatype is _not_ "declared" in the API using `@type` in a value object, because this is a shallow homologue of an RDF literal, which expects the `@value` to be the lexical form of the data. In a value object "lexical" is softened to any JSON (even objects, if the type is `@json`). So, value objects cannot represent abstract datatypes.
 
-_Shared_ data types (counters & text) are custom data types with the following additional properties:
-1. The data type recognises a set of json-rql operators, which may or may not be selected from the [SPARQL operators](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#OperatorMapping).
-2. Use of such operators is detected in json-rql Updates and notified to the data type implementation, which may translate the operation to a custom operation to be tunneled through the m-ld protocol.
-3. Custom operations must be fusable and reversible.
+External to the engine:
+- TSeq values look like strings
+- There's no `@type` — they're really just strings
+
+Internal to the engine:
+- TSeq values are typed literals, where the lexical form is some ID 
+
+Operators always operate on literals
+
+Something declares up front that certain string values will be TSeqs internally
+- Possibly using SHACL targeting
+
+## shared datatypes
+
+_Shared_ datatypes (counters & text) are indirected datatypes with the following additional properties:
+1. The datatype recognises a set of json-rql operators, which may or may not be selected from the [SPARQL operators](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#OperatorMapping).
+2. Use of such operators is detected in json-rql Updates and notified to the datatype implementation, which may translate the operation to a custom operation to be tunneled through the m-ld protocol.
+3. Custom operations must be fusable and revertible (for voiding).
 4. The entailed value is 'lazy':
    - its value is calculated on demand, from a prior calculated value and subsequent operations stored in a data-instance-specific oplog
    - updates are notified using a json-rql operator in an `@update` clause
    - the implementation can decide at any time to collapse the oplog to a 'current' value – it's redundant with the journal
 
-The `lex` value is a UUID which is a stable unique identifier of the mutable state. This is necessary because a literal having the shared data type can be deleted:
+The `id` value is a UUID which is a stable unique identifier of the mutable state. This is necessary because a literal having the shared datatype can be deleted:
 
 |                                  | clone 1          | clone 2     |
 |----------------------------------|------------------|-------------|
@@ -125,9 +141,9 @@ The `lex` value is a UUID which is a stable unique identifier of the mutable sta
 | re-insert with the same identity | DEL c, INS c = 1 | ++c = 3     |
 | leads to divergence              | ↘︎ ++c = 2       | ↘︎ c = 1 ⚠️ |
 
-The UUID identity means that the property having the shared data type does not automatically act as a _register_; it's possible for concurrent inserts to generate multiple shared literals. This is awkward for `@update` because the syntax has no way of expressing which literal to update, the UUID being internal and not visible to the app; likewise for any attempt to resolve the conflict.
+The UUID identity means that the property having the shared datatype does not automatically act as a _register_; it's possible for concurrent inserts to generate multiple shared literals. This is awkward for `@update` because the syntax has no way of expressing which literal to update, the UUID being internal and not visible to the app; likewise for any attempt to resolve the conflict.
 
-However, since it's not possible to _filter_ a shared literal on its value, all deletes must necessarily use a variable and blow away anything at the subject-property position. Therefore we also have enforce an effective constraint applying register semantics to shared data type literals, using the same entailment regime as SHACL `maxCount` to hide 'lesser' values from the graph.
+However, since it's not possible to _filter_ a shared literal on its value, all deletes must necessarily use a variable and blow away anything at the subject-property position. Therefore we also have enforce an effective constraint applying register semantics to shared datatype literals, using the same entailment regime as SHACL `maxCount` to hide 'lesser' values from the graph.
 
 This constraint has the subtlety that it can allow non-shared data to occupy the object position at the same time as shared data, because to prevent that would require every transaction to check the shared data state of every affected subject-predicate.
 
